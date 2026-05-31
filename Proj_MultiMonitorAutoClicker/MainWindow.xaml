@@ -1,0 +1,44 @@
+﻿<Window x:Class="MultiMonitorAutoClicker.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Multi-Monitor Auto Clicker" Height="400" Width="350"
+        Background="#121212" Foreground="#E0E0E0"
+        Topmost="True" ResizeMode="NoResize"
+        Loaded="Window_Loaded" Closed="Window_Closed">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,10">
+            <TextBlock Text="Nastavení (F7 = Uložit bod, F8 = Start/Stop)" FontWeight="Bold" Margin="0,0,0,10" Foreground="#4A90E2"/>
+
+            <Grid Margin="0,0,0,5">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="60"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Interval klikání (ms):" VerticalAlignment="Center"/>
+                <TextBox x:Name="TxtInterval" Grid.Column="1" Text="1000" Background="#1E1E1E" Foreground="White" BorderBrush="#333" Padding="2"/>
+            </Grid>
+
+            <Grid Margin="0,0,0,10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="60"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Počet cyklů (0 = nekonečno):" VerticalAlignment="Center"/>
+                <TextBox x:Name="TxtRepeat" Grid.Column="1" Text="0" Background="#1E1E1E" Foreground="White" BorderBrush="#333" Padding="2"/>
+            </Grid>
+        </StackPanel>
+
+        <ListBox x:Name="LstPoints" Grid.Row="1" Background="#1E1E1E" Foreground="White" BorderBrush="#333" Margin="0,0,0,10"/>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center">
+            <Button Content="Smazat body" Width="100" Margin="5" Background="#C62828" Foreground="White" BorderThickness="0" Padding="5" Click="BtnClear_Click"/>
+            <TextBlock x:Name="TxtStatus" Text="Stav: ZASTAVENO" VerticalAlignment="Center" Margin="15,0,0,0" FontWeight="Bold" Foreground="#E57373"/>
+        </StackPanel>
+    </Grid>
+</Window>
